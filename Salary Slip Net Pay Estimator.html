@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Slip Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6 sm:p-8">
+        <h1 class="text-3xl sm:text-4xl font-bold text-center mb-2 text-indigo-600">Net Income Estimator</h1>
+        <p class="text-center text-gray-500 mb-6 sm:mb-8">Enter three months of salary slip data to get a robust estimate of each component.</p>
+        
+        <div id="input-form">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="col-span-1 md:col-span-4 font-semibold text-lg text-gray-700">Earnings</div>
+                <!-- Row for Basic -->
+                <label class="block text-sm font-medium text-gray-700">Basic</label>
+                <input type="number" id="basic-1" value="21000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="basic-2" value="21020" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="basic-3" value="21000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+
+                <!-- Row for HRA -->
+                <label class="block text-sm font-medium text-gray-700">HRA</label>
+                <input type="number" id="hra-1" value="2100" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="hra-2" value="2100" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="hra-3" value="2300" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+
+                <!-- Row for Bonus -->
+                <label class="block text-sm font-medium text-gray-700">Bonus</label>
+                <input type="number" id="bonus-1" value="5000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="bonus-2" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="bonus-3" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+
+                <!-- Row for City Allowance -->
+                <label class="block text-sm font-medium text-gray-700">City Allow</label>
+                <input type="number" id="city-allow-1" value="2100" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="city-allow-2" value="2100" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="city-allow-3" value="2300" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                
+                <div class="col-span-1 md:col-span-4 font-semibold text-lg text-gray-700 mt-4">Deductions</div>
+                
+                <!-- Row for Income Tax -->
+                <label class="block text-sm font-medium text-gray-700">Income Tax Deductions</label>
+                <input type="number" id="inc-tax-1" value="4000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="inc-tax-2" value="3200" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="inc-tax-3" value="3800" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+
+                <!-- Row for Prof Tax -->
+                <label class="block text-sm font-medium text-gray-700">Prof Tax</label>
+                <input type="number" id="prof-tax-1" value="250" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="prof-tax-2" value="250" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="prof-tax-3" value="250" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+
+                <div class="col-span-1 md:col-span-4 font-semibold text-lg text-gray-700 mt-4">Net Pay</div>
+
+                <!-- Row for Net Pay Input-->
+                <label class="block text-sm font-medium text-gray-700">Net Pay (Input)</label>
+                <input type="number" id="net-pay-1" value="24950" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="net-pay-2" value="21750" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <input type="number" id="net-pay-3" value="21950" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+
+                <!-- Row for Computed Net Pay Display -->
+                <label class="block text-sm font-medium text-gray-700">Net Pay (Computed)</label>
+                <div id="computed-net-pay-1" class="mt-1 p-2 bg-gray-100 rounded-md text-gray-700 font-medium"></div>
+                <div id="computed-net-pay-2" class="mt-1 p-2 bg-gray-100 rounded-md text-gray-700 font-medium"></div>
+                <div id="computed-net-pay-3" class="mt-1 p-2 bg-gray-100 rounded-md text-gray-700 font-medium"></div>
+            </div>
+            
+            <button id="analyze-button" class="mt-6 w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Analyze
+            </button>
+        </div>
+        
+        <div id="results" class="mt-8 border-t pt-8 border-gray-200">
+            <h2 class="text-2xl font-bold text-gray-700 mb-4">Estimated values </h2>
+            <div id="message-box" class="hidden text-center p-3 rounded-md bg-yellow-100 text-yellow-800">
+                Click "Analyze" to see the results.
+            </div>
+            <div id="results-container" class="space-y-4">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('analyze-button').addEventListener('click', analyzeData);
+
+        function getValues() {
+            const components = ['basic', 'hra', 'bonus', 'city-allow', 'inc-tax', 'prof-tax', 'net-pay'];
+            const data = {};
+
+            components.forEach(comp => {
+                data[comp] = [];
+                for (let i = 1; i <= 3; i++) {
+                    const value = document.getElementById(`${comp}-${i}`).value;
+                    data[comp].push(value ? parseFloat(value) : null);
+                }
+            });
+            return data;
+        }
+
+        function bayesianEstimate(observedValues, priorMean, priorVariance, dataVariance = 1000) {
+            const validValues = observedValues.filter(v => v !== null);
+            const n = validValues.length;
+
+            if (n === 0) {
+                return { mean: priorMean, variance: priorVariance };
+            }
+
+            const posteriorMean = ((priorMean / priorVariance) + (validValues.reduce((a, b) => a + b, 0) / dataVariance)) / 
+                                  ((1 / priorVariance) + (n / dataVariance));
+
+            const posteriorVariance = 1 / ((1 / priorVariance) + (n / dataVariance));
+            
+            return { mean: posteriorMean, variance: posteriorVariance };
+        }
+
+        function analyzeData() {
+            const data = getValues();
+            const resultsContainer = document.getElementById('results-container');
+            const messageBox = document.getElementById('message-box');
+
+            resultsContainer.innerHTML = '';
+            if (messageBox) {
+                messageBox.classList.add('hidden');
+            }
+
+            // Dynamically set priors based on first month's data
+            const priors = {
+                basic: { mean: data.basic[0] || 0, variance: 100 },
+                hra: { mean: data.hra[0] || 0, variance: 200 },
+                bonus: { mean: data.bonus[0] || 0, variance: 500000 },
+                'city-allow': { mean: data['city-allow'][0] || 0, variance: 200 },
+                'inc-tax': { mean: data['inc-tax'][0] || 0, variance: 500000 },
+                'prof-tax': { mean: data['prof-tax'][0] || 0, variance: 10 },
+            };
+
+            const estimatedValues = {};
+            const componentNames = {
+                basic: 'Basic Salary',
+                hra: 'HRA',
+                bonus: 'Bonus',
+                'city-allow': 'City Allowance',
+                'inc-tax': 'Income Tax Deductions',
+                'prof-tax': 'Professional Tax'
+            };
+
+            // Calculate per-month computed net pay and display
+            for (let i = 0; i < 3; i++) {
+                const computedNetPay = (data.basic[i] || 0) + (data.hra[i] || 0) + (data.bonus[i] || 0) + 
+                                       (data['city-allow'][i] || 0) - (data['inc-tax'][i] || 0) - (data['prof-tax'][i] || 0);
+                document.getElementById(`computed-net-pay-${i + 1}`).innerText = `₹${computedNetPay.toFixed(2)}`;
+            }
+            
+            // Calculate estimates for each component (excluding Net Pay)
+            for (const key in priors) {
+                const observed = data[key];
+                
+                // Special handling for bonus
+                const bonusValues = data.bonus.filter(v => v !== null);
+                if (key === 'bonus' && bonusValues.length <= 1) {
+                    estimatedValues[key] = 0;
+                } else {
+                    const result = bayesianEstimate(observed, priors[key].mean, priors[key].variance);
+                    estimatedValues[key] = result.mean;
+                }
+                
+                const resultBox = document.createElement('div');
+                resultBox.className = 'p-4 bg-gray-50 rounded-lg flex justify-between items-center';
+                resultBox.innerHTML = `
+                    <span class="text-gray-600 font-medium">${componentNames[key]}</span>
+                    <span class="text-gray-900 font-bold text-xl">₹${estimatedValues[key].toFixed(2)}</span>
+                `;
+                resultsContainer.appendChild(resultBox);
+            }
+
+            // Calculate final computed net pay based on the Bayesian estimates
+            const finalComputedNetPay = (estimatedValues.basic || 0) + (estimatedValues.hra || 0) + (estimatedValues.bonus || 0) + 
+                                       (estimatedValues['city-allow'] || 0) - (estimatedValues['inc-tax'] || 0) - (estimatedValues['prof-tax'] || 0);
+
+            // Apply Bayesian model to Net Pay, combining computed value and observed values
+            const observedNetPayValues = data['net-pay'];
+            const netPayComputedPrior = { mean: finalComputedNetPay, variance: 1000 };
+            const finalNetPayResult = bayesianEstimate(observedNetPayValues, netPayComputedPrior.mean, netPayComputedPrior.variance, 500);
+
+            // Display the final Bayesian-estimated Net Pay
+            const netPayBox = document.createElement('div');
+            netPayBox.className = 'p-4 bg-indigo-50 rounded-lg flex justify-between items-center mt-4';
+            netPayBox.innerHTML = `
+                <span class="text-indigo-600 font-bold text-xl">Estimated Net Pay (Combined)</span>
+                <span class="text-indigo-900 font-bold text-2xl">₹${finalNetPayResult.mean.toFixed(2)}</span>
+            `;
+            resultsContainer.appendChild(netPayBox);
+
+            // Display the computed net pay for comparison
+            const computedNetPayBox = document.createElement('div');
+            computedNetPayBox.className = 'p-4 bg-gray-50 rounded-lg flex justify-between items-center mt-2';
+            computedNetPayBox.innerHTML = `
+                <span class="text-gray-600 font-medium">Computed Net Pay (from Estimates)</span>
+                <span class="text-gray-900 font-bold text-xl">₹${finalComputedNetPay.toFixed(2)}</span>
+            `;
+            resultsContainer.appendChild(computedNetPayBox);
+
+        }
+
+        // Initial message on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const messageBoxOnLoad = document.getElementById('message-box');
+            if (messageBoxOnLoad) {
+                messageBoxOnLoad.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
